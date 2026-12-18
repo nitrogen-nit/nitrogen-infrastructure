@@ -1,0 +1,39 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nitrogen-dev
+
+resources:
+  - learner.yaml
+  - authoring.yaml
+  - delivery.yaml
+  - notification.yaml
+  - ingress.yaml
+
+configMapGenerator:
+  - name: backend-config
+    literals:
+      - SPRING_PROFILES_ACTIVE=web,dev
+      - NITROGEN_ENVIRONMENT=dev
+      - NITROGEN_APPLICATION_VERSION=sha-6ec24d79cd464cb4c5c5cdc5ba9ce9487424955a
+      - NITROGEN_DB_POOL_SIZE=5
+      - NITROGEN_RABBIT_HOST=rabbitmq
+      - NITROGEN_RABBIT_PORT=5672
+      - NITROGEN_RABBIT_HEALTH_ENABLED=true
+      - NITROGEN_TRACING_ENABLED=false
+      - NITROGEN_JWT_ISSUER_URI=https://auth.nitrogen.io.vn/realms/nitrogen
+      - NITROGEN_JWT_JWK_SET_URI=https://auth.nitrogen.io.vn/realms/nitrogen/protocol/openid-connect/certs
+      - NITROGEN_JWT_AUDIENCE=nitrogen-api
+      - NITROGEN_JWT_USER_CLIENTS=nitrogen-web
+      - NITROGEN_JWT_SERVICE_CLIENTS=delivery-service
+
+# Each digest comes from Backend Container run 49598080069 on main.
+images:
+  - name: ghcr.io/nitrogen-nit/nitrogen-backend/learner
+    digest: sha256:d95226ee17d44959cae5fe1b28b2e6b630505cc0eb82683aa746134472cb063f
+  - name: ghcr.io/nitrogen-nit/nitrogen-backend/authoring
+    digest: sha256:7a97a0a491708c0c0246602c92903caca1e4db94e25fd5a5a54ea82f1bb63424
+  - name: ghcr.io/nitrogen-nit/nitrogen-backend/delivery
+    digest: sha256:eb4e38c58e2e058d4d27522d3126d6323c4dc621b8bebeec1ec0a7396af07ce1
+  - name: ghcr.io/nitrogen-nit/nitrogen-backend/notification
+    digest: sha256:f06d860e0eab2bfda59cd6fcd3bf5bcf29746288310bfd04a43b1626c17b9183
