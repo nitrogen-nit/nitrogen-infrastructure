@@ -17,6 +17,8 @@ spec:
     spec:
       nodeSelector:
         workload: app
+      imagePullSecrets:
+        - name: ghcr-pull
       terminationGracePeriodSeconds: 45
       containers:
         - name: delivery
