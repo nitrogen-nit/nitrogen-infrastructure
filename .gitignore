@@ -47,6 +47,7 @@ terraform.rc
 .env
 .env.*
 !.env.observability.example
+!.env.local.example
 
 # IDE
 .idea/
