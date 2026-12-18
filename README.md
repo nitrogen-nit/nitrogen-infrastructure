@@ -28,54 +28,59 @@ The repository is designed to support the evolution of Nitrogen from a locally d
 
 Nitrogen consists of four Spring Boot microservices supported by shared infrastructure services.
 
-```mermaid
+```mermaid 
 flowchart TB
-    Client["Client / Frontend"]
+    Client["Frontend / Client"]
+    Gateway["Nginx / Kubernetes Ingress"]
 
-    subgraph Ingress["Ingress Layer"]
-        Proxy["Nginx / Kubernetes Ingress"]
+    subgraph Microservices
+        Learner["Learner"]
+        Authoring["Authoring"]
+        Delivery["Delivery"]
+        Notification["Notification"]
     end
 
-    subgraph Services["Nitrogen Microservices"]
-        Learner["Learner Service"]
-        Authoring["Authoring Service"]
-        Delivery["Delivery Service"]
-        Notification["Notification Service"]
-    end
-
-    subgraph Infrastructure["Platform Infrastructure"]
-        PostgreSQL[("PostgreSQL")]
+    subgraph Infrastructure
+        PostgreSQL["PostgreSQL"]
         RabbitMQ["RabbitMQ"]
         Redis["Redis"]
-        Storage["RustFS / S3 Storage"]
+        RustFS["RustFS"]
         Keycloak["Keycloak"]
         Mailpit["Mailpit"]
     end
 
-    subgraph Monitoring["Observability"]
+    subgraph Observability
         Prometheus["Prometheus"]
+        Alloy["Grafana Alloy"]
+        Collector["OpenTelemetry Collector"]
         Loki["Loki"]
         Tempo["Tempo"]
         Grafana["Grafana"]
-        Collector["OpenTelemetry Collector"]
-        Alloy["Grafana Alloy"]
     end
 
-    Client --> Proxy
-    Proxy --> Services
+    Client --> Gateway
+    Gateway --> Learner
+    Gateway --> Authoring
+    Gateway --> Delivery
+    Gateway --> Notification
 
-    Services --> PostgreSQL
-    Services --> RabbitMQ
-    Services -.-> Redis
-    Services -.-> Storage
-    Services -.-> Keycloak
-    Notification -.-> Mailpit
+    Learner --> PostgreSQL
+    Authoring --> PostgreSQL
+    Delivery --> PostgreSQL
+    Notification --> PostgreSQL
 
-    Prometheus -. "Metrics" .-> Services
-    Services -. "Traces" .-> Collector
-    Collector --> Tempo
-    Services -. "Container logs" .-> Alloy
+    Learner --> RabbitMQ
+    Authoring --> RabbitMQ
+    Delivery --> RabbitMQ
+    Notification --> RabbitMQ
+
+    Prometheus --> Learner
+    Prometheus --> Authoring
+    Prometheus --> Delivery
+    Prometheus --> Notification
+
     Alloy --> Loki
+    Collector --> Tempo
 
     Grafana --> Prometheus
     Grafana --> Loki
