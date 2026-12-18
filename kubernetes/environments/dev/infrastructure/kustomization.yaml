@@ -6,3 +6,4 @@ namespace: nitrogen-dev
 resources:
   - ../../../infrastructure/storage
   - ../../../infrastructure/postgres
+  - ../../../infrastructure/rabbitmq
