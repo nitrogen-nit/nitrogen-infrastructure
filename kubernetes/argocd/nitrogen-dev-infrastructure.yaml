@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: nitrogen-dev-infrastructure
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/nitrogen-nit/nitrogen-infrastructure.git
+    targetRevision: feat/kubernetes-gitops
+    path: kubernetes/environments/dev/infrastructure
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: nitrogen-dev
+  syncPolicy:
+    automated:
+      enabled: true
+      selfHeal: true
+      prune: false

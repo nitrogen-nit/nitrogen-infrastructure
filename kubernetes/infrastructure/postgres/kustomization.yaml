@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - service.yaml
+  - statefulset.yaml
+  - bootstrap-job.yaml
+
+configMapGenerator:
+  - name: postgres-bootstrap-script
+    files:
+      - init/create-service-databases.sh
