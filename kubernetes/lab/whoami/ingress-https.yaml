@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: whoami-https
+  namespace: nitrogen-lab
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - nitrogen.io.vn
+      secretName: whoami-nitrogen-tls
+  rules:
+    - host: nitrogen.io.vn
+      http:
+        paths:
+          - path: /lab
+            pathType: Prefix
+            backend:
+              service:
+                name: whoami
+                port:
+                  number: 80

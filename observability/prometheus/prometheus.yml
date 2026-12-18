@@ -1,17 +1,37 @@
 global:
   scrape_interval: 15s
   evaluation_interval: 15s
+
   external_labels:
     stack: nitrogen-observability
 
 scrape_configs:
-  - job_name: nitrogen-backend
+  - job_name: nitrogen-microservices
     metrics_path: /actuator/prometheus
+
     static_configs:
       - targets:
-          - host.docker.internal:8080
+          - host.docker.internal:8081
         labels:
-          application: nitrogen-backend
+          service: learner
+          environment: local
+
+      - targets:
+          - host.docker.internal:8082
+        labels:
+          service: authoring
+          environment: local
+
+      - targets:
+          - host.docker.internal:8083
+        labels:
+          service: delivery
+          environment: local
+
+      - targets:
+          - host.docker.internal:8084
+        labels:
+          service: notification
           environment: local
 
   - job_name: prometheus

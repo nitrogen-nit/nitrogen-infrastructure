@@ -23,12 +23,20 @@ datasources:
     jsonData:
       maxLines: 1000
       derivedFields:
-        - name: traceId
-          matcherRegex: "\"traceId\":\"([A-Fa-f0-9]+)\""
+        # JSON logging: dùng cho dev/prod nếu bật structured logs
+        - name: traceId-json
+          matcherRegex: '"traceId":"([A-Fa-f0-9]{32})"'
           datasourceUid: tempo
-          url: "$${__value.raw}"
+          url: '$${__value.raw}'
+
+        # Text logging: dùng cho local Spring Boot
+        - name: traceId-text
+          matcherRegex: '\[trace:([A-Fa-f0-9]{32})\]'
+          datasourceUid: tempo
+          url: '$${__value.raw}'
+
         - name: correlationId
-          matcherRegex: "\"correlationId\":\"([A-Za-z0-9._:-]+)\""
+          matcherRegex: '"correlationId":"([A-Za-z0-9._:-]+)"'
 
   - name: Tempo
     uid: tempo
