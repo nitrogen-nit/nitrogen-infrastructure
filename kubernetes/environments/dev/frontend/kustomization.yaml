@@ -1,0 +1,13 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nitrogen-dev
+
+resources:
+  - web.yaml
+  - ingress.yaml
+
+images:
+  - name: ghcr.io/nitrogen-nit/nitrogen-web
+    # Frontend CI and Container run 50417388134 on main.
+    digest: sha256:cf255af1fbbf4f2494eecd6423b480cf420205d68869471f5c165a43abfa6d57
