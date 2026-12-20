@@ -9,5 +9,5 @@ resources:
 
 images:
   - name: ghcr.io/nitrogen-nit/nitrogen-web
-    # Frontend CI and Container run 50417388134 on main.
-    digest: sha256:cf255af1fbbf4f2494eecd6423b480cf420205d68869471f5c165a43abfa6d57
+    # Frontend CI and Container run 50575958808 on main.
+    digest: sha256:9503e7ef192f8acae204e4ea160854fe3de61da267717fe39f4a7644c199a809
