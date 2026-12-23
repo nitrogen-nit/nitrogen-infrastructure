@@ -15,7 +15,7 @@ configMapGenerator:
     literals:
       - SPRING_PROFILES_ACTIVE=web,dev
       - NITROGEN_ENVIRONMENT=dev
-      - NITROGEN_APPLICATION_VERSION=sha-a5244cf2be003f0cfc4853a3ef38b16d19a6a06e
+      - NITROGEN_APPLICATION_VERSION=sha-18c3b572fc35a540389c4e7430d2c4436322f9ea
       - NITROGEN_DB_POOL_SIZE=5
       - NITROGEN_RABBIT_HOST=rabbitmq
       - NITROGEN_RABBIT_PORT=5672
@@ -27,13 +27,13 @@ configMapGenerator:
       - NITROGEN_JWT_USER_CLIENTS=nitrogen-web
       - NITROGEN_JWT_SERVICE_CLIENTS=delivery-service
 
-# Each digest comes from Backend Container run 51167856205 on main.
+# Each digest comes from Backend Container run 51291376177 on main.
 images:
   - name: ghcr.io/nitrogen-nit/nitrogen-backend/learner
-    digest: sha256:f86205152342434cce0ee593f61fab9c91a8633a1ceb0dd3111118c31a462977
+    digest: sha256:45b81f9f37b44311941a6a23b6094b91576442b11f936dd03aabc6bb4c1cd171
   - name: ghcr.io/nitrogen-nit/nitrogen-backend/authoring
-    digest: sha256:60484dd0cfaed0187f91df76ff38f4ada12bd8008fceda1a96a996462b74b344
+    digest: sha256:24355fc42f276db21da37163122c46800c58b327f33383f6a77bbf09d4e1b320
   - name: ghcr.io/nitrogen-nit/nitrogen-backend/delivery
-    digest: sha256:bdbaaef3ab3d5082570bf42b7e683541dc9137b754cce546546f7914edd1aad7
+    digest: sha256:2a105afcffae0c98f6821fa55b1798a3b2c0e667cf0edc40a1a0b9541e83fd1a
   - name: ghcr.io/nitrogen-nit/nitrogen-backend/notification
-    digest: sha256:82db6c7154462d33485270c21b1ba8ae6244a3fb79d9f379adb2558c60546bd5
+    digest: sha256:2d10b8a44021e5ac8bd5209ca2cd615a3105fdcd200dad876e1435726eefaa60
