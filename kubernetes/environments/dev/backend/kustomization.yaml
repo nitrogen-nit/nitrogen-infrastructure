@@ -22,17 +22,17 @@ configMapGenerator:
       - NITROGEN_RABBIT_HEALTH_ENABLED=true
       - NITROGEN_TRACING_ENABLED=false
       - NITROGEN_JWT_ISSUER_URI=https://auth.nitrogen.io.vn/realms/nitrogen
-      - NITROGEN_JWT_JWK_SET_URI=https://auth.nitrogen.io.vn/realms/nitrogen/protocol/openid-connect/certs
+      - NITROGEN_JWT_JWK_SET_URI=http://keycloak:8080/realms/nitrogen/protocol/openid-connect/certs
       - NITROGEN_JWT_AUDIENCE=nitrogen-api
       - NITROGEN_JWT_USER_CLIENTS=nitrogen-web
       - NITROGEN_JWT_SERVICE_CLIENTS=authoring-service,delivery-service,notification-service
-      # Required at startup. Client secrets stay empty until Keycloak is deployed;
-      # then supply them per service from Kubernetes Secrets, never from this file.
-      - NITROGEN_KEYCLOAK_ADMIN_REALM_URL=https://auth.nitrogen.io.vn/admin/realms/nitrogen
-      - NITROGEN_KEYCLOAK_ADMIN_TOKEN_URI=https://auth.nitrogen.io.vn/realms/nitrogen/protocol/openid-connect/token
+      # Required at startup. The real client secrets come from the <service>-keycloak-client
+      # Secrets in each Deployment; the empty values only keep startup working without them.
+      - NITROGEN_KEYCLOAK_ADMIN_REALM_URL=http://keycloak:8080/admin/realms/nitrogen
+      - NITROGEN_KEYCLOAK_ADMIN_TOKEN_URI=http://keycloak:8080/realms/nitrogen/protocol/openid-connect/token
       - NITROGEN_KEYCLOAK_ADMIN_CLIENT_SECRET=
       - NITROGEN_LEARNER_BASE_URL=http://learner:8081
-      - NITROGEN_LEARNER_TOKEN_URI=https://auth.nitrogen.io.vn/realms/nitrogen/protocol/openid-connect/token
+      - NITROGEN_LEARNER_TOKEN_URI=http://keycloak:8080/realms/nitrogen/protocol/openid-connect/token
       - NITROGEN_LEARNER_CLIENT_SECRET=
 
 # Each digest comes from Backend Container run 51682666351 on main.

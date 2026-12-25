@@ -62,6 +62,12 @@ spec:
                 secretKeyRef:
                   name: rabbitmq-credentials
                   key: RABBITMQ_DEFAULT_PASS
+            - name: NITROGEN_LEARNER_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: notification-keycloak-client
+                  key: CLIENT_SECRET
+                  optional: true
             - name: JAVA_OPTS
               value: "-XX:MaxRAMPercentage=60.0"
           resources:

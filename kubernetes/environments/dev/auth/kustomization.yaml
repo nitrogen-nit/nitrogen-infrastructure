@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: nitrogen-dev
+
+resources:
+  - mailpit.yaml
+  - keycloak.yaml
+  - client-secrets-job.yaml
+  - ingress.yaml
+
+configMapGenerator:
+  - name: keycloak-client-secrets-script
+    files:
+      - set-client-secrets.sh
+
+images:
+  - name: ghcr.io/nitrogen-nit/nitrogen-backend/keycloak
+    # Keycloak Container run 51757891477 on main.
+    digest: sha256:e3a0d49749ef105451f8bc589088038d55da58c32229fda87903b45931fa55c3
