@@ -2,6 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: learner
+  annotations:
+    # Start backends one at a time; ArgoCD waits for each wave to be healthy.
+    argocd.argoproj.io/sync-wave: "1"
 spec:
   replicas: 1
   strategy:
@@ -64,7 +67,7 @@ spec:
           resources:
             requests:
               cpu: 100m
-              memory: 256Mi
+              memory: 448Mi
             limits:
               cpu: "1"
               memory: 768Mi
